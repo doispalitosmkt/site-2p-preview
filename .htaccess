@@ -1,0 +1,26 @@
+# Site da 2P (Astro, estático). Substitui o .htaccess do WordPress na raiz.
+# As pastas das LPs de clientes que ficam no servidor continuam sendo servidas como estão:
+# pasta ou arquivo que existe é entregue direto pelo Apache, sem passar por regra nenhuma daqui.
+
+Options -Indexes
+# index.php também: algumas LPs de clientes nas subpastas são PHP
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+
+# Endereços antigos que mudaram (301)
+RedirectMatch 301 ^/marketing-para-franquias/?$ /agencia-de-marketing-para-franquias/
+RedirectMatch 301 ^/marketing-para-solar/?$ /agencia-de-marketing-para-energia-solar/
+RedirectMatch 301 ^/marketing-para-negocios-locais/?$ /agencia-de-marketing-para-vendas/
+RedirectMatch 301 ^/apresentacao\.php$ https://indd.adobe.com/view/80ee2d57-9b7a-4a43-b0b3-0b891583c60f
+
+# Feed, autor e paginação do WordPress
+RedirectMatch 301 ^/feed/?$ /feed.xml
+RedirectMatch 301 ^/author/ /blog/
+RedirectMatch 301 ^/(blog|category/[^/]+)/page/[0-9]+/?$ /$1/
+
+# Arquivos com hash no nome (/_astro/) nunca mudam: cache longo
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} =~ m#^/_astro/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>
